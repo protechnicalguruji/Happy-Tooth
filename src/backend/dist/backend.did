@@ -1,0 +1,52 @@
+type Timestamp = int;
+type Id = nat;
+type GalleryItem = 
+ record {
+   afterImageUrl: text;
+   beforeImageUrl: text;
+   description: text;
+   id: Id;
+   title: text;
+   treatment: text;
+ };
+type BlogPost = 
+ record {
+   author: text;
+   content: text;
+   coverImageUrl: text;
+   excerpt: text;
+   id: Id;
+   published: bool;
+   publishedAt: Timestamp;
+   tags: vec text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type Appointment = 
+ record {
+   createdAt: Timestamp;
+   id: Id;
+   name: text;
+   phone: text;
+   preferredDate: text;
+   preferredTime: text;
+   serviceType: text;
+   status: text;
+ };
+service : {
+  createAppointment: (name: text, phone: text, serviceType: text,
+   preferredDate: text, preferredTime: text) -> (Appointment);
+  createPost: (title: text, content: text, excerpt: text, author: text,
+   publishedAt: Timestamp, coverImageUrl: text, tags: vec text, published:
+   bool) -> (BlogPost);
+  deletePost: (id: Id) -> (bool);
+  getAppointments: () -> (vec Appointment) query;
+  getGalleryItems: () -> (vec GalleryItem) query;
+  getPost: (id: Id) -> (opt BlogPost) query;
+  getPosts: () -> (vec BlogPost) query;
+  getPublishedPosts: () -> (vec BlogPost) query;
+  updateAppointmentStatus: (id: Id, status: text) -> (opt Appointment);
+  updatePost: (id: Id, title: text, content: text, excerpt: text, author:
+   text, coverImageUrl: text, tags: vec text, published: bool) ->
+   (opt BlogPost);
+}

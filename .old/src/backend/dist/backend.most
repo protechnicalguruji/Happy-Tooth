@@ -1,0 +1,52 @@
+// Version: 1.0.0
+type Appointment__198984327 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    name : Text;
+    phone : Text;
+    preferredDate : Text;
+    preferredTime : Text;
+    serviceType : Text;
+    status : Text
+  };
+type Appointment__276377920 = Appointment__198984327;
+type BlogPost__55979186 = BlogPost__72627970;
+type BlogPost__72627970 =
+  {
+    author : Text;
+    content : Text;
+    coverImageUrl : Text;
+    excerpt : Text;
+    id : Id__389469852;
+    published : Bool;
+    publishedAt : Timestamp__301639476;
+    tags : [Text];
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Id__389469852 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+actor {
+  stable appointments :
+    {
+      var root : Node__46230540<Id__389469852, Appointment__276377920>;
+      var size : Nat__490723111
+    };
+  stable apptState : {var nextApptId : Id__389469852};
+  stable blogState : {var nextPostId : Id__389469852};
+  stable posts :
+    {
+      var root : Node__46230540<Id__389469852, BlogPost__55979186>;
+      var size : Nat__490723111
+    }
+};
